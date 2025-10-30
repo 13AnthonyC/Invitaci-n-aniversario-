@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invitación Especial 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(180deg, #ffb6c1, #ffc0cb, #ffe4e1);
+      overflow: hidden;
+      font-family: "Poppins", sans-serif;
+    }
+
+    h1 {
+      color: #b30059;
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+
+    p {
+      color: #660033;
+      font-size: 1.2em;
+      width: 80%;
+      max-width: 700px;
+      line-height: 1.6em;
+      background-color: rgba(255, 255, 255, 0.4);
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 0 10px rgba(255, 192, 203, 0.8);
+    }
+
+    .botones {
+      margin-top: 30px;
+    }
+
+    button {
+      background-color: #ff6699;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1em;
+      color: white;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    button:hover {
+      background-color: #ff3385;
+      transform: scale(1.05);
+    }
+
+    /* Animación de corazones y flores cayendo */
+    .corazon, .flor {
+      position: absolute;
+      top: -10px;
+      animation: caer 10s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes caer {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>💌 Invitación Especial 💌</h1>
+  <p>
+    En este día tan especial quiero tenerte frente a mí, mirarte a los ojos y perderme en ellos como la primera vez.  
+    Quiero una cena contigo, donde el mundo se detenga y solo exista el sonido de tu voz y el brillo de tu sonrisa contándome todo, princesa.  
+    <br><br>
+    Hoy celebro cada instante a tu lado, cada risa, cada abrazo, cada mirada que me recuerda por qué te elegí  
+    y por qué lo volvería a hacer mil veces más.  
+    <br><br>
+    Esta noche es nuestra, princesa, solo tú, yo, y el amor que nos une para toda la vida ❤️
+  </p>
+
+  <div class="botones">
+    <button onclick="acepta()">Acepto mi cielo 💞</button>
+    <button onclick="primerBoton()">El primer botón 😘</button>
+  </div>
+
+  <script>
+    // Crear corazones y flores cayendo
+    const emojis = ['💖','💐','🌸','🌹','💞','💘','🌷'];
+    setInterval(() => {
+      const emoji = document.createElement('div');
+      emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      emoji.classList.add(Math.random() > 0.5 ? 'corazon' : 'flor');
+      emoji.style.left = Math.random() * 100 + 'vw';
+      emoji.style.fontSize = Math.random() * 25 + 15 + 'px';
+      emoji.style.animationDuration = Math.random() * 5 + 5 + 's';
+      document.body.appendChild(emoji);
+      setTimeout(() => emoji.remove(), 10000);
+    }, 300);
+
+    function acepta() {
+      alert("Sabía que dirías que sí 💕 Nos vemos en nuestra cena, princesa.");
+    }
+
+    function primerBoton() {
+      alert("Ups... parece que este botón también dice que sí 😏💖");
+    }
+  </script>
+</body>
+</html>
